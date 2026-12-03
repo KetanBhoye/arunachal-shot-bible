@@ -26,7 +26,7 @@ http.createServer((req, res) => {
       res.writeHead(206, { "Content-Range": `bytes ${start}-${end}/${st.size}`, "Accept-Ranges": "bytes", "Content-Length": end - start + 1, "Content-Type": type, "Cache-Control": cache });
       return fs.createReadStream(file, { start, end }).pipe(res);
     }
-    if (ext === ".html" && /gzip/.test(req.headers["accept-encoding"] || "")) {
+    if ((ext === ".html" || ext === ".js") && /gzip/.test(req.headers["accept-encoding"] || "")) {
       res.writeHead(200, { "Content-Type": type, "Content-Encoding": "gzip", "Cache-Control": cache, "Vary": "Accept-Encoding" });
       return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
     }
