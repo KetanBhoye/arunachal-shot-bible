@@ -3,7 +3,7 @@ const http = require("http"), fs = require("fs"), path = require("path"), zlib =
 const ROOT = path.join(__dirname, "public");
 const USER = process.env.SITE_USER || "trip";
 const PASS = process.env.SITE_PASS || "";
-const TYPES = { ".html":"text/html; charset=utf-8", ".mp4":"video/mp4", ".jpg":"image/jpeg", ".png":"image/png", ".css":"text/css", ".js":"text/javascript" };
+const TYPES = { ".html":"text/html; charset=utf-8", ".mp4":"video/mp4", ".jpg":"image/jpeg", ".png":"image/png", ".css":"text/css", ".js":"text/javascript; charset=utf-8" };
 const expected = "Basic " + Buffer.from(USER + ":" + PASS).toString("base64");
 
 http.createServer((req, res) => {
