@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+
+<title>Arunachal Shot Bible</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: mobile-first field guide. Tabs (Shots / Reels / Kit), day chips, one card per shot with two animated diagrams. */
+:root{
+  --bg:#eef1f5; --paper:#ffffff; --ink:#1b2335; --muted:#5d6678; --line:#dbe1e9;
+  --navy:#22305a; --rust:#b4532a; --mustard:#c99022; --sky:#cfe0f1; --snow:#f4f8fc; --grass:#9db37a; --chip:#eef1f6; --dark:#0f1522;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1420;--paper:#171f31;--ink:#e8ecf4;--muted:#9aa4b8;--line:#27314a;--navy:#a9bcec;--rust:#e5915f;--mustard:#e8b851;--sky:#2b3d5a;--snow:#dfe8f2;--grass:#6f8656;--chip:#202a42;--dark:#05080f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--paper:#171f31;--ink:#e8ecf4;--muted:#9aa4b8;--line:#27314a;--navy:#a9bcec;--rust:#e5915f;--mustard:#e8b851;--sky:#2b3d5a;--snow:#dfe8f2;--grass:#6f8656;--chip:#202a42;--dark:#05080f;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:620px;margin:0 auto;padding-block:14px 90px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+@media (min-width:1000px){.wrap{max-width:980px}}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+.route{font-family:var(--mono);font-size:11px;color:var(--rust);letter-spacing:.03em;line-height:1.6}
+h1{font-size:30px;font-weight:800;color:var(--navy);margin:6px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.stats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.stats span{flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.stats b{color:var(--navy)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);padding-top:8px;margin-top:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border-radius:12px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;font:600 14px var(--body);color:var(--muted);padding:9px 0;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar,.stats::-webkit-scrollbar,.refs::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--navy);background:var(--paper);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.progress{font-size:12px;color:var(--muted);padding:0 2px 6px}
+.progress b{color:var(--rust)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.view[hidden]{display:none}
+.dayh{font-size:19px;color:var(--navy);margin:22px 2px 10px;scroll-margin-top:120px}
+.list{display:grid;gap:12px}
+@media (min-width:1000px){.list{grid-template-columns:1fr 1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere;scroll-margin-top:120px}
+.sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:12px;color:#fff;background:var(--rust);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:none}
+.spot{font-family:var(--display);font-weight:800;font-size:17px;flex:1;min-width:0}
+.time{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.for{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 2px}
+.for a{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--navy);background:var(--chip);padding:2px 7px;border-radius:5px}
+.what{font-weight:600;margin:6px 0 10px}
+.guide{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:10px;align-items:start}
+.guide figure{min-width:0}
+.guide figure{margin:0;background:var(--chip);border-radius:10px;padding:8px}
+.guide svg{display:block;width:100%;height:auto}
+.guide figcaption{font-size:11px;color:var(--muted);text-align:center;margin-top:4px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.legend{display:grid;gap:4px;margin:10px 0 4px;font-size:13px}
+.legend div{display:flex;gap:8px}
+.legend i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;min-width:58px;padding-top:2px}
+.specs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.specs span{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:12px}
+.do{margin:8px 0 0;font-size:14px}
+.alt{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--navy);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶ ";color:var(--rust);font-size:11px}
+details[open] summary::before{content:"▼ "}
+.done{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;font-weight:600}
+.done input{width:20px;height:20px;accent-color:var(--rust)}
+.card.is-done{opacity:.62}
+.reel header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.rid{font-family:var(--mono);font-size:12px;background:var(--navy);color:var(--paper);padding:2px 7px;border-radius:5px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--rust)}
+.post{font-size:12px;color:var(--muted)}
+.reel h3{font-size:19px;margin:2px 0 6px}
+.reel p{margin:6px 0;font-size:14px}
+.hook{font-weight:600}
+.score{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.txt{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.txt span{font-size:12.5px;background:var(--chip);border-left:3px solid var(--mustard);padding:3px 8px;border-radius:3px}
+.refs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 4px;scrollbar-width:none}
+.ref{flex:none;width:62%;max-width:230px;scroll-snap-align:start;min-width:0}
+.ref .vid{position:relative;aspect-ratio:9/16;background:var(--dark);border-radius:10px;overflow:hidden;max-width:100%}
+.ref video{width:100%;height:100%;object-fit:contain;display:block;background:var(--dark)}
+.ref .meta{font-size:12px;margin-top:5px;display:grid;gap:1px}
+.ref .meta b{font-family:var(--mono);color:var(--rust);font-weight:500}
+.ref .meta span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ref .meta a{color:var(--navy);font-weight:600;text-decoration:none}
+.inline-ref{max-width:240px;margin:8px auto 0}
+.kit{display:grid;gap:12px}
+@media (min-width:1000px){.kit{grid-template-columns:1fr 1fr}}
+.kit h3{font-size:16px;color:var(--navy);margin-bottom:6px}
+.kit ul{margin:0;padding-left:18px;font-size:14px}
+.kit li{margin:3px 0}
+.rules{border-left:4px solid var(--rust)}
+.lenses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.lenses figure{margin:0;background:var(--chip);border-radius:8px;padding:6px;text-align:center;font-size:11.5px;font-weight:600}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <p class="route">PUNE → GUWAHATI → SANGTI → DIRANG → SELA 4,170 m → TAWANG → BUM LA 4,600 m → BOMDILA · 11–19 DEC</p>
+  <h1>Arunachal Shot Bible</h1>
+  <p class="sub">Open the day, follow the cards. Each shot shows what the phone screen should look like and where the camera goes, animated.</p>
+  <div class="stats" id="stats"></div>
+
+  <div class="top">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-shots" aria-selected="true" data-v="shots">Shots</button>
+      <button role="tab" id="tab-reels" aria-selected="false" data-v="reels">Reels</button>
+      <button role="tab" id="tab-kit" aria-selected="false" data-v="kit">Kit</button>
+    </div>
+    <div class="chips" id="daychips"></div>
+  </div>
+
+  <section class="view" id="v-shots"><p class="progress" id="progress"></p><div id="shotlist"></div></section>
+  <section class="view" id="v-reels" hidden><div class="list" id="reellist"></div></section>
+  <section class="view" id="v-kit" hidden>
+    <div class="kit">
+      <div class="card"><h3>Lenses, animated</h3><p class="sub" style="margin:0">Same spot, three lenses. Step back and zoom in to make mountains look huge behind you.</p><div class="lenses" id="lensdemo"></div></div>
+      <div class="card"><h3>Camera settings</h3><ul><li><b>Aesthetic wides:</b> 4K 24. Tap and hold to lock exposure.</li><li><b>People and motion:</b> 4K 30/60.</li><li><b>Slow-mo</b> (snow hits, prayer wheels, spray): 1080p 120.</li><li><b>Walking POV:</b> Action mode.</li><li><b>Drives:</b> Time-lapse on the dash.</li></ul></div>
+      <div class="card"><h3>Aspect ratio</h3><ul><li><b>Every reel shot: 9:16 vertical.</b></li><li>At hero spots (Sela, lakes, Giant Buddha), also take one 16:9 clip and 4:5 photos for a carousel.</li><li>Horizon on the lower third, so the sky is free for text (the dashed box in every guide).</li></ul></div>
+      <div class="card"><h3>Self-shooting</h3><ul><li><b>5.7 ft tripod:</b> hero walks, transition matches. Screenshot the framing to match it days later.</li><li><b>Mini tripod:</b> dash time-lapse, low snow shots, airport floor walks.</li><li>3 s or 10 s timer; record 3 takes of every hero shot.</li><li>Until Guwahati it's the 3 of you; from Guwahati onwards, all 5.</li></ul></div>
+      <div class="card rules"><h3>Rules on location</h3><ul><li>No filming army personnel, vehicles, check posts or the border (Bum La, Jaswant Garh, Bhalukpong).</li><li>No photos inside monastery prayer halls; ask monks first.</li><li>No drones.</li><li>Low energy above 4,000 m. Jumping reels happen in Sangti, Dirang and Tawang town.</li></ul></div>
+      <div class="card"><h3>Cold weather</h3><ul><li>Power bank inside your jacket.</li><li>Wipe the lens after snow throws.</li><li>Warm the phone in a pocket before going indoors, or the lens fogs.</li><li>This page needs internet. Open the day's cards (and play the references once) in the hotel before the pass.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"reels": [{"id": "R1", "name": "3 boys left Pune. 5 came back.", "kind": "Group (3 → 5)", "post": "Trial", "length": "12–15s", "hook": "3 boys left Pune. 5 came back.", "score": "50.6 OK on hookscore; the count-up payoff is visual, which the scorer can't see", "text": ["3 boys left pune.", "(Guwahati arrivals) +2", "5 came back."], "audio": "Upbeat trending friends audio. Use 'Use audio' from the best friends-trip ref below.", "structure": "Pune airport walk (3) → plane window → Guwahati arrivals: the 2 girls walk into frame → all 5 walk away from camera → return flight, all 5 in the same frame.", "refs": [{"code": "DXm2sAmE87t", "user": "midzzs", "likes": 577962, "desc": "Life after 23 🫂", "land": false, "local": true}, {"code": "DPd9K9Hk7WL", "user": "_mohit_prashar_", "likes": 388140, "desc": "From city lights to mountain heights ✨ To enjoy the full fun vlog, head over to our YouTube channel! https://y", "land": false, "local": true}, {"code": "DVbTftOEtbV", "user": "___afnaahh", "likes": 284950, "desc": "You And Bro.  . . . . . . . . . . .", "land": false, "local": true}]}, {"id": "R2", "name": "If you've never seen snow, watch my face", "kind": "Solo + group reaction", "post": "Trial", "length": "10–14s", "hook": "if you have never seen snow, watch my face at 4,170 m", "score": "81.4 STRONG", "text": ["if you've never seen snow,", "watch my face at 4,170 m"], "audio": "Your own raw audio for the first 3s (the reaction), then a soft trending track.", "structure": "Car door opens at Sela → step onto snow (first touch, hand into snow, 120 fps) → real reaction to camera → wide 0.5x of the gate and the boys.", "refs": [{"code": "DS4pBMAkjSZ", "user": "mukeshrabha63", "likes": 359850, "desc": "Tawang December 2025", "land": true, "local": true}, {"code": "DVDeHYGknf_", "user": "vinayak_nj", "likes": 246878, "desc": "3M+📈 Paradise on earth! . . . .", "land": false, "local": true}, {"code": "DYwwSYuuHDX", "user": "oye_nups", "likes": 235386, "desc": "Tawang after fresh snowfall 🌨️❄️  | Tawang in May, Arunachal Pradesh, snowfall, Bumla pass, Sela pass, PT Tso ", "land": false, "local": true}]}, {"id": "R3", "name": "Nobody tells you your phone dies first", "kind": "Group humour (desk / relatable)", "post": "Trial", "length": "8–12s", "hook": "nobody tells you your phone dies first at minus 10", "score": "87.0 STRONG (best of the trip)", "text": ["nobody tells you", "your phone dies first at -10°C"], "audio": "Funny trending sound; or the 'low battery' iPhone sound plus music.", "structure": "Phone screen showing 5% → everyone's frozen hands → someone pulling a power bank out of their jacket like gold → group laughing in the snow.", "refs": [{"code": "DXm2sAmE87t", "user": "midzzs", "likes": 577962, "desc": "Life after 23 🫂", "land": false, "local": true}, {"code": "DVbTftOEtbV", "user": "___afnaahh", "likes": 284950, "desc": "You And Bro.  . . . . . . . . . . .", "land": false, "local": true}, {"code": "DS4--6oj9IC", "user": "sydtalha.mp4", "likes": 281174, "desc": "fun fun trip🏔️  [friends, trending, ooty, edit, fyp, inspo, visuals, relatable]", "land": true, "local": true}]}, {"id": "R4", "name": "75 missed calls. 109 emails. Me:", "kind": "Solo (9-to-5 positioning)", "post": "Trial", "length": "7–10s", "hook": "75 missed calls. 109 emails. me at 4,600 m", "score": "54.8 OK; a proven 3.2M template from your knowledge base", "text": ["75 missed calls", "109 unread emails", "me:"], "audio": "Calm, slow trending audio.", "structure": "One locked-off wide shot on the 5.7 ft tripod: you sitting on snow or walking away from the camera at PT Tso or Y-Junction. The text sits in the sky; the shot does the work.", "refs": [{"code": "DYzxAJESpvt", "user": "storiesofbujann", "likes": 413878, "desc": "Doesn’t even enter my consciousness.  .  .", "land": true, "local": true}, {"code": "DQEV2SYk_NM", "user": "m0hd_ashfaq", "likes": 397876, "desc": "🏞️💆🏻 . .", "land": true, "local": true}, {"code": "DAkX4V9PT8b", "user": "saqibashraf_", "likes": 387887, "desc": "“Kashmir”", "land": false, "local": true}]}, {"id": "R5", "name": "You don't need Ladakh", "kind": "Aesthetic travel montage", "post": "Profile", "length": "20–30s", "hook": "you don't need ladakh. 9 days in arunachal, zero regrets", "score": "80.8 STRONG", "text": ["you don't need ladakh.", "sangti · mandala · sela · tawang · bum la"], "audio": "Licensed Bollywood travel song in Edits (Ilahi / Kho Gaye Hum Kahan style) so it never gets muted.", "structure": "One place per beat, wide landscapes first, then you small in frame (place-first). Each shot 1–1.5 s, cuts on the beat.", "refs": [{"code": "DcvgcdMoDkM", "user": "destiniumwithamit", "likes": 1617848, "desc": "Ever been to Arunachal Pradesh? 🇮🇳🏔️  If not, maybe this is your sign to finally go.  Some places are beautifu", "land": false, "local": true}, {"code": "DS4pBMAkjSZ", "user": "mukeshrabha63", "likes": 359850, "desc": "Tawang December 2025", "land": true, "local": true}, {"code": "DfD8lomhmLM", "user": "mukeshrabha63", "likes": 264043, "desc": "Me to Northeast India", "land": true, "local": true}]}, {"id": "R6", "name": "A field of stupas", "kind": "Solo aesthetic (unseen place)", "post": "Profile", "length": "10–15s", "hook": "you have never seen a field of stupas like this, and neither had i", "score": "76.5 STRONG", "text": ["you've never seen this,", "and neither had i", "mandala top, arunachal"], "audio": "Soft ambient / instrumental, or wind + prayer flags.", "structure": "POV walking into the stupa rows (gimbal-style walk, 1x, slow) → slow 3x pan across stupas → you between rows, back to camera, flags moving.", "refs": [{"code": "DfMimdmNYwt", "user": "bhaveshbamniyaa", "likes": 138286, "desc": "Where Mountains Meet Flowers 🏔️.", "land": false, "local": true}, {"code": "DNiQy_xpav0", "user": "divya_mahanta_", "likes": 21404, "desc": "🍃❤️‍🩹", "land": false, "local": true}, {"code": "DRrZHA4Ep75", "user": "mukeshrabha63", "likes": 11676, "desc": "Mandala top , Dirang , Arunachal Pradesh", "land": false, "local": true}]}, {"id": "R7", "name": "Madhuri Lake, the Koyla lake", "kind": "Aesthetic + fact", "post": "Profile", "length": "10–15s", "hook": "this is the lake from Koyla (1997). it's frozen in december.", "score": "Rewrite of a 42.9 hook: lead with the frame, not the fact", "text": ["the lake from 'koyla' (1997)", "frozen at 3,700 m+"], "audio": "Slow instrumental. Avoid the film song unless it's licensed in Edits.", "structure": "Wide 0.5x of dead tree trunks in the frozen lake → slow 3x compression on the trunks → you small on the shore.", "refs": [{"code": "DcoIk3hynk-", "user": "ishani.kuthiala", "likes": 317314, "desc": "", "land": false, "local": true}, {"code": "Dc2VQgvPXzK", "user": "cinematic_saan", "likes": 101015, "desc": "POV: You accidentally walk into a Bollywood memory. 🎬🏔️  Madhuri Lake, Arunachal Pradesh. 🌊", "land": false, "local": true}, {"code": "DeyDfakSIht", "user": "rajiv.7s_", "likes": 45834, "desc": "🏔️🥷🏻  . .", "land": false, "local": true}]}, {"id": "R8", "name": "25°C → −10°C in 4 days", "kind": "Solo outfit transition", "post": "Trial", "length": "10–12s", "hook": "from 25°C to −10°C in 4 days", "score": "50.6 OK; the outfit change is the payoff", "text": ["guwahati, 25°C", "bum la, −10°C"], "audio": "Beat-drop transition audio from a transition ref.", "structure": "Same framing twice: cream shirt at the Brahmaputra (Day 0) → hands cover the lens → full snow layers at Bum La or Sela (Day 3/4). Reverse it on Day 7 for the 'back to plains' version.", "refs": [{"code": "Ctve978gSoC", "user": "theakshaypathak", "likes": 3672718, "desc": "Wednesday to Saturday Transition 🤌🏻✨  Share with someone you wanna go on a trip with.  Follow @theakshaypathak", "land": false, "local": true}, {"code": "DczT-LCt_SP", "user": "_mainchar.yoon_", "likes": 398655, "desc": "life lately ✈️ ...........", "land": false, "local": true}, {"code": "DPd9K9Hk7WL", "user": "_mohit_prashar_", "likes": 388140, "desc": "From city lights to mountain heights ✨ To enjoy the full fun vlog, head over to our YouTube channel! https://y", "land": false, "local": true}]}, {"id": "R9", "name": "9 hours in a car with your best friends", "kind": "Group (car chaos)", "post": "Trial", "length": "12–18s", "hook": "9 hours in a car with your best friends", "score": "55.4 OK", "text": ["9 hours in a car", "with these 4 idiots"], "audio": "Friends-trip trending audio (pick from the friends refs).", "structure": "Dash time-lapse (mini tripod) → back-seat sleeping faces → snack fight → singing → the first mountain view → the border gate at Bhalukpong.", "refs": [{"code": "DXm2sAmE87t", "user": "midzzs", "likes": 577962, "desc": "Life after 23 🫂", "land": false, "local": true}, {"code": "DVbTftOEtbV", "user": "___afnaahh", "likes": 284950, "desc": "You And Bro.  . . . . . . . . . . .", "land": false, "local": true}, {"code": "DS4--6oj9IC", "user": "sydtalha.mp4", "likes": 281174, "desc": "fun fun trip🏔️  [friends, trending, ooty, edit, fyp, inspo, visuals, relatable]", "land": true, "local": true}]}, {"id": "R10", "name": "Monastery mornings", "kind": "Solo aesthetic (slow)", "post": "Profile", "length": "10–15s", "hook": "400 years old. 3,000 m up. this is tawang.", "score": "Aesthetic: place-first, text small", "text": ["tawang monastery", "est. 1680 · 10,000 ft"], "audio": "Chanting / horns (your own recording) under soft music.", "structure": "Prayer wheel spin close-up (120 fps) → courtyard wide 0.5x → monks walking (only if they agree) → you walking along the white wall.", "refs": [{"code": "DcvgcdMoDkM", "user": "destiniumwithamit", "likes": 1617848, "desc": "Ever been to Arunachal Pradesh? 🇮🇳🏔️  If not, maybe this is your sign to finally go.  Some places are beautifu", "land": false, "local": true}, {"code": "DFH_TgnJuBj", "user": "arpitapaul_25", "likes": 161073, "desc": "“Crisp air, wild heart, endless views.” . . . . .", "land": false, "local": true}, {"code": "DeMyMuzs_1O", "user": "sabarinath_sl", "likes": 135505, "desc": "Tawang: Land of Monasteries | Est. 1680 | 10,000 ft | Arunachal . . . [Tawang, Land of Monasteries, Tawang Mon", "land": true, "local": true}]}, {"id": "R11", "name": "Group snow transition", "kind": "Group transition (5)", "post": "Trial", "length": "8–12s", "hook": "POV: the group chat finally made a plan", "score": "Format-led, not hook-led", "text": ["the group chat:", "\"we'll go next year\"", "next year:"], "audio": "Beat-drop transition sound.", "structure": "All 5 jump at the camera (or throw snow at the lens) → cut on the snow hitting the lens → next location, same 5 in the same positions. Repeat for 3–4 places.", "refs": [{"code": "Ctve978gSoC", "user": "theakshaypathak", "likes": 3672718, "desc": "Wednesday to Saturday Transition 🤌🏻✨  Share with someone you wanna go on a trip with.  Follow @theakshaypathak", "land": false, "local": true}, {"code": "DczT-LCt_SP", "user": "_mainchar.yoon_", "likes": 398655, "desc": "life lately ✈️ ...........", "land": false, "local": true}, {"code": "DPd9K9Hk7WL", "user": "_mohit_prashar_", "likes": 388140, "desc": "From city lights to mountain heights ✨ To enjoy the full fun vlog, head over to our YouTube channel! https://y", "land": false, "local": true}]}, {"id": "R12", "name": "Solo hand-swipe / spin transitions", "kind": "Solo transitions", "post": "Trial", "length": "10–15s", "hook": "pune to the china border in 4 days", "score": "44.0; let the transitions carry it", "text": ["pune → guwahati → sela → bum la"], "audio": "Fast transition audio from the transition refs.", "structure": "Hand swipe across the lens / spin / beanie over the lens, matched at every location; same hand, same speed, same framing.", "refs": [{"code": "Ctve978gSoC", "user": "theakshaypathak", "likes": 3672718, "desc": "Wednesday to Saturday Transition 🤌🏻✨  Share with someone you wanna go on a trip with.  Follow @theakshaypathak", "land": false, "local": true}, {"code": "DYzxAJESpvt", "user": "storiesofbujann", "likes": 413878, "desc": "Doesn’t even enter my consciousness.  .  .", "land": true, "local": true}, {"code": "DczT-LCt_SP", "user": "_mainchar.yoon_", "likes": 398655, "desc": "life lately ✈️ ...........", "land": false, "local": true}]}], "shots": [{"day": "Day 0 · Fri 11 Dec", "spot": "Pune airport", "time": "06:00", "reels": ["R1"], "shot": "3 boys walking to the gate, trolleys, backs to the camera", "angle": "Low from behind, waist height", "lens": "0.5x", "mode": "4K 30", "ratio": "9:16", "rig": "Mini tripod on the floor / a friend", "demo": "Set the mini tripod on the floor, all 3 walk away in step, one turns and points at the camera.", "alts": "Version: front-facing walk toward the camera, then a shoulder-bump.", "g": {"cam": "behind", "h": "low", "move": "walkaway", "n": 3, "lens": "0.5x", "rig": "mini"}}, {"day": "Day 0 · Fri 11 Dec", "spot": "Plane window", "time": "07:30–10:00", "reels": ["R5", "R8"], "shot": "Window shot over clouds; the Brahmaputra on approach", "angle": "Lens on the window, rim tilted", "lens": "1x", "mode": "4K 30 + 1080p 120", "ratio": "9:16 + 16:9", "rig": "Handheld, lens against the glass (no reflections)", "demo": "Hold the phone flat on the window for 10 s; lean back to show your silhouette for 3 s.", "alts": "Version: hand-cover-lens transition out of the window into the Guwahati riverfront.", "g": {"cam": "window", "h": "eye", "move": "window", "n": 0, "lens": "1x", "rig": "hand"}}, {"day": "Day 0 · Fri 11 Dec", "spot": "Guwahati arrivals", "time": "10:15", "reels": ["R1"], "shot": "The 2 girls walk into frame to join the 3 boys", "angle": "Eye level, wide", "lens": "0.5x", "mode": "4K 30", "ratio": "9:16", "rig": "5.7 ft tripod or a friend", "demo": "3 boys stand, look at the phone, look up; the 2 girls walk in from the side; everybody hugs; then all 5 walk away.", "alts": "Version: count text '3/5 → 5/5 loading'.", "g": {"cam": "front", "h": "eye", "move": "join", "n": 5, "lens": "0.5x", "rig": "tall"}}, {"day": "Day 0 · Fri 11 Dec", "spot": "Brahmaputra riverfront", "time": "16:15–16:40", "reels": ["R8"], "shot": "Cream shirt, sunset behind, standing still for the transition", "angle": "Eye level, you centred, horizon on the lower third", "lens": "1x", "mode": "4K 30", "ratio": "9:16", "rig": "5.7 ft tripod; mark your feet position", "demo": "Shoot 5 s standing still, then cover the lens with your hand. Note the exact framing (screenshot it) to match at Sela/Bum La.", "alts": "Version: slow walk along the river with the bridge in the background (3x).", "g": {"cam": "front", "h": "eye", "move": "handcover", "n": 1, "lens": "1x", "rig": "tall"}}, {"day": "Day 1 · Sat 12 Dec", "spot": "Car, plains → hills", "time": "09:00–18:00", "reels": ["R9"], "shot": "Dash time-lapse: tea gardens to mountains", "angle": "Behind the windshield, centred road", "lens": "0.5x", "mode": "Time-lapse", "ratio": "9:16", "rig": "Mini tripod on the dash (suction or wedged)", "demo": "Start the time-lapse as you leave the plains; restart after each stop. Record 3–4 short clips of friends sleeping/singing.", "alts": "Version: the 'roadside chai stop' 3-shot sequence.", "g": {"cam": "dash", "h": "eye", "move": "timelapse", "n": 0, "lens": "0.5x", "rig": "mini"}}, {"day": "Day 1 · Sat 12 Dec", "spot": "Bhalukpong border gate", "time": "~13:00", "reels": ["R9", "R5"], "shot": "Welcome-to-Arunachal gate, the car passing under it", "angle": "Low angle from the roadside (only if allowed)", "lens": "0.5x", "mode": "4K 60", "ratio": "9:16", "rig": "Handheld", "demo": "Shoot from the car window as you pass under the gate. No filming of the check post or officials.", "alts": "Version: you standing under the gate, arms out (only if it's a public spot).", "g": {"cam": "dash", "h": "eye", "move": "gate", "n": 0, "lens": "0.5x", "rig": "hand"}}, {"day": "Day 1 · Sat 12 Dec", "spot": "Sangti riverside camp", "time": "dusk", "reels": ["R9"], "shot": "Bonfire, friends' faces lit in orange", "angle": "Low, across the fire", "lens": "1x", "mode": "4K 24 (night mode off, lock exposure)", "ratio": "9:16", "rig": "Mini tripod on the ground", "demo": "Lock exposure on the flames, let faces go warm. 10 s clips.", "alts": "Version: sparks rising in slow-mo (1080p 120).", "g": {"cam": "fire", "h": "low", "move": "fire", "n": 3, "lens": "1x", "rig": "mini"}}, {"day": "Day 2 · Sun 13 Dec", "spot": "Sangti morning river", "time": "06:30–08:00", "reels": ["R5", "R10"], "shot": "Mist on the river, frost on the grass, you with chai", "angle": "Wide from behind; then a 3x close-up of steam from the cup", "lens": "0.5x + 3x", "mode": "4K 24", "ratio": "9:16 + 16:9", "rig": "5.7 ft tripod", "demo": "Walk into the frame from the left with chai, sit on the bank, sip, steam in the sun.", "alts": "Version: 'A quiet life' text template (2.2M in your knowledge base).", "g": {"cam": "behind", "h": "eye", "move": "walkinsit", "n": 1, "lens": "0.5x", "rig": "tall"}}, {"day": "Day 2 · Sun 13 Dec", "spot": "Mandala Top", "time": "midday", "reels": ["R6"], "shot": "Walk-in POV through the stupa rows; you between the rows", "angle": "POV at chest height; then you small in the wide shot", "lens": "1x then 0.5x", "mode": "4K 30 (Action mode for the walk)", "ratio": "9:16", "rig": "Handheld (Action mode) + 5.7 ft tripod for the wide", "demo": "Action-mode walk 8 s down the middle row, then a tripod wide with you standing between the rows, back to the camera, flags moving.", "alts": "Version: 3x slow pan across the stupas (parallax).", "g": {"cam": "pov", "h": "eye", "move": "povwalk", "n": 0, "lens": "1x", "rig": "hand"}}, {"day": "Day 3 · Mon 14 Dec", "spot": "Sela Pass gate", "time": "morning", "reels": ["R2"], "shot": "Car door opens → first step on snow → reaction", "angle": "From inside the car, then handheld to your face", "lens": "0.5x", "mode": "4K 60 + 1080p 120 for the hand-in-snow", "ratio": "9:16", "rig": "A friend films; you don't act", "demo": "Tell a friend to film from the moment the door opens. Don't perform; the first 3 s of real reaction is the reel.", "alts": "Version: all 5 reacting, one by one, in a row.", "g": {"cam": "front", "h": "eye", "move": "reaction", "n": 1, "lens": "0.5x", "rig": "friend"}}, {"day": "Day 3 · Mon 14 Dec", "spot": "Sela Lake (frozen)", "time": "morning–noon", "reels": ["R5", "R4"], "shot": "Hero: you walking onto the snow away from the camera", "angle": "Low, behind you; lake and ridges compressed", "lens": "3x", "mode": "4K 24", "ratio": "9:16 + 16:9", "rig": "5.7 ft tripod", "demo": "Set the tripod, walk 20 steps away slowly, stop, look left at the ridge. Repeat 3 takes.", "alts": "Version: the same shot with the mustard beanie as the only colour.", "g": {"cam": "behind", "h": "low", "move": "walkaway", "n": 1, "lens": "3x", "rig": "tall"}}, {"day": "Day 3 · Mon 14 Dec", "spot": "Sela Pass, snow", "time": "late morning", "reels": ["R8", "R12"], "shot": "Transition match: same framing as the Brahmaputra shot, in snow layers", "angle": "Eye level, centred, horizon lower third", "lens": "1x", "mode": "4K 30", "ratio": "9:16", "rig": "5.7 ft tripod, marked to match Day 0", "demo": "Open the Day 0 screenshot, match the framing, uncover the lens with your hand.", "alts": "Version: the solo hand-swipe transition.", "g": {"cam": "front", "h": "eye", "move": "handcover", "n": 1, "lens": "1x", "rig": "tall"}}, {"day": "Day 3 · Mon 14 Dec", "spot": "Jaswant Garh", "time": "noon", "reels": ["R5"], "shot": "Respectful wide of the memorial, tea cups", "angle": "Wide, no army personnel or installations", "lens": "0.5x", "mode": "4K 24", "ratio": "9:16", "rig": "Handheld", "demo": "Only the memorial and the landscape. Ask before filming anything with soldiers.", "alts": "Version: no reel; quiet b-roll for the recap.", "g": {"cam": "front", "h": "eye", "move": "pan", "n": 0, "lens": "0.5x", "rig": "hand"}}, {"day": "Day 3 · Mon 14 Dec", "spot": "Nuranang (Jang) falls", "time": "afternoon", "reels": ["R5"], "shot": "Waterfall with ice, you small at the base", "angle": "Low, wide", "lens": "0.5x", "mode": "4K 30 + 1080p 120", "ratio": "9:16", "rig": "Mini tripod", "demo": "Slow-mo spray close-up + a wide with you small.", "alts": "Version: 'God is the best artist' template (56.7M).", "g": {"cam": "front", "h": "low", "move": "standsmall", "n": 1, "lens": "0.5x", "rig": "mini"}}, {"day": "Day 4 · Tue 15 Dec", "spot": "PT Tso Lake", "time": "morning", "reels": ["R4", "R5"], "shot": "Locked-off: you sitting on snow by the frozen lake", "angle": "Wide, symmetric, you small", "lens": "0.5x", "mode": "4K 24", "ratio": "9:16", "rig": "5.7 ft tripod", "demo": "Sit, don't move, 8 s. This is the '75 missed calls' shot.", "alts": "Version: walk-away shot for 'my type of peace'.", "g": {"cam": "front", "h": "eye", "move": "sit", "n": 1, "lens": "0.5x", "rig": "tall"}}, {"day": "Day 4 · Tue 15 Dec", "spot": "Y-Junction snowfields", "time": "midday", "reels": ["R3", "R11"], "shot": "Snowball fight + phone-battery gag + snow-on-lens transition", "angle": "Low in the snow, the group in a line", "lens": "0.5x", "mode": "1080p 120 (slow-mo) + 4K 30", "ratio": "9:16", "rig": "Mini tripod in the snow (lens wiped)", "demo": "Everyone throws at the lens on 3; the snow hit is the cut. Film the 5% battery screen and the power-bank rescue.", "alts": "Version: a group spin-transition, all 5 turning together.", "g": {"cam": "front", "h": "low", "move": "throw", "n": 5, "lens": "0.5x", "rig": "mini"}}, {"day": "Day 4 · Tue 15 Dec", "spot": "Madhuri (Sangetsar) Lake", "time": "afternoon", "reels": ["R7"], "shot": "Dead trunks in the frozen lake; you small on the shore", "angle": "Wide, then 3x compressed", "lens": "0.5x + 3x", "mode": "4K 24", "ratio": "9:16 + 16:9", "rig": "5.7 ft tripod", "demo": "2 wides, 1 compressed, 1 with you walking along the shore.", "alts": "Version: friends silhouetted between the trunks.", "g": {"cam": "side", "h": "eye", "move": "walkacross", "n": 1, "lens": "3x", "rig": "tall"}}, {"day": "Day 4 · Tue 15 Dec", "spot": "Bum La (allowed spots only)", "time": "midday", "reels": ["R8", "R4"], "shot": "Highest point: you in full layers, breath visible", "angle": "Eye level", "lens": "1x", "mode": "4K 30", "ratio": "9:16", "rig": "Handheld or a friend", "demo": "Only where the army allows. Never the Chinese side or any structure.", "alts": "Version: if Bum La is closed, do this at PT Tso.", "g": {"cam": "front", "h": "eye", "move": "breath", "n": 1, "lens": "1x", "rig": "friend"}}, {"day": "Day 5 · Wed 16 Dec", "spot": "Tawang Monastery", "time": "morning prayers", "reels": ["R10"], "shot": "Prayer wheels spinning; courtyard wide; you along the white wall", "angle": "Close-up at hand height; wide 0.5x from a corner", "lens": "1x + 0.5x", "mode": "1080p 120 for the wheels, 4K 24 for wides", "ratio": "9:16", "rig": "Handheld + mini tripod", "demo": "No filming inside prayer halls. Ask monks before close-ups.", "alts": "Version: 'my type of peace' slow piece.", "g": {"cam": "close", "h": "eye", "move": "wheel", "n": 0, "lens": "1x", "rig": "hand"}}, {"day": "Day 5 · Wed 16 Dec", "spot": "Giant Buddha", "time": "15:00–16:00 golden", "reels": ["R5"], "shot": "Golden-hour hero: you facing the town and mountains", "angle": "Behind you, low", "lens": "3x", "mode": "4K 24", "ratio": "9:16 + 16:9", "rig": "5.7 ft tripod", "demo": "Walk into the frame, stop, look at the valley; then a slow push-in by stepping closer between takes.", "alts": "Version: the group silhouette, all 5 in a row.", "g": {"cam": "behind", "h": "low", "move": "walkinstop", "n": 1, "lens": "3x", "rig": "tall"}}, {"day": "Day 5 · Wed 16 Dec", "spot": "Tawang market", "time": "evening", "reels": ["R9"], "shot": "Thukpa, momos, butter tea steam; everyone's first sip reaction", "angle": "Top-down for food, eye level for reactions", "lens": "1x", "mode": "4K 30", "ratio": "9:16", "rig": "Handheld", "demo": "3 food close-ups + 1 reaction each.", "alts": "Version: 'Happiness only costs ₹___' template.", "g": {"cam": "top", "h": "high", "move": "food", "n": 0, "lens": "1x", "rig": "hand"}}, {"day": "Day 6 · Thu 17 Dec", "spot": "Sela, second chance", "time": "late afternoon", "reels": ["R5", "R2"], "shot": "Hero walk toward the camera on the snowy road, orange fleece", "angle": "Low, centred road, you walking toward the camera", "lens": "3x", "mode": "4K 24", "ratio": "9:16 + 16:9", "rig": "5.7 ft tripod", "demo": "Backup for any Day 3 shot lost to clouds; best light of the trip.", "alts": "Version: all 5 walking toward the camera in a line.", "g": {"cam": "front", "h": "low", "move": "walktoward", "n": 1, "lens": "3x", "rig": "tall"}}, {"day": "Day 7 · Fri 18 Dec", "spot": "Descent → plains", "time": "day", "reels": ["R8"], "shot": "Peeling off layers as it gets warmer; mountains disappearing behind", "angle": "Rear window, then you in the car", "lens": "1x", "mode": "4K 30", "ratio": "9:16", "rig": "Handheld", "demo": "At each stop take off one layer on camera, same framing each time (a 4-cut 'reverse transformation').", "alts": "Version: 'Back to 25°C' end card.", "g": {"cam": "front", "h": "eye", "move": "layers", "n": 1, "lens": "1x", "rig": "hand"}}, {"day": "Day 8 · Sat 19 Dec", "spot": "Airport, flight home", "time": "evening", "reels": ["R1"], "shot": "All 5 walking to the gate (payoff for R1)", "angle": "Same angle as the Day 0 Pune airport shot", "lens": "0.5x", "mode": "4K 30", "ratio": "9:16", "rig": "Mini tripod on the floor", "demo": "Copy the Day 0 framing exactly so R1's '5 came back' lands.", "alts": "Version: all 5 asleep on the plane.", "g": {"cam": "behind", "h": "low", "move": "walkaway", "n": 5, "lens": "0.5x", "rig": "mini"}}], "nrefs": 131};
+const NS = "http://www.w3.org/2000/svg";
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? Math.round(n/1e3)+"K" : String(n);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const DUR = "4s";
+
+/* ---------- animated figure helpers (SMIL; works in iOS Safari) ---------- */
+function person(color, scarf){
+  return `<g><circle cy="-23" r="4.2" fill="#2b2118"/><rect x="-4.6" y="-19" width="9.2" height="13" rx="3.5" fill="${color}"/>
+  ${scarf?`<rect x="-4.6" y="-19" width="9.2" height="3" rx="1.5" fill="${css('--mustard')}"/>`:""}
+  <rect x="-4" y="-7" width="3.4" height="8" rx="1.5" fill="#2a3242"/><rect x="0.6" y="-7" width="3.4" height="8" rx="1.5" fill="#2a3242"/></g>`;
+}
+const anim = (vals, keyTimes, extra="") => `<animateTransform attributeName="transform" type="translate" values="${vals}" ${keyTimes?`keyTimes="${keyTimes}"`:""} dur="${DUR}" repeatCount="indefinite" ${extra}/>`;
+const animS = (vals, keyTimes) => `<animateTransform attributeName="transform" type="scale" values="${vals}" ${keyTimes?`keyTimes="${keyTimes}"`:""} dur="${DUR}" repeatCount="indefinite"/>`;
+function crowd(n, gap, colorYou, colorFriend){
+  let s=""; for(let i=0;i<n;i++){ const x=(i-(n-1)/2)*gap; s+=`<g transform="translate(${x},0)">${person(i===Math.floor(n/2)?colorYou:colorFriend, i===Math.floor(n/2))}</g>`; } return s;
+}
+
+/* ---------- phone-frame preview (what the 9:16 frame should look like) ---------- */
+function phone(g, snow, lensLabel){
+  const W=90,H=160,HZ=107; const you=css('--rust'), fr=css('--navy');
+  const ground = snow ? css('--snow') : css('--grass');
+  let bg = `<rect width="${W}" height="${HZ}" fill="${css('--sky')}"/><rect y="${HZ}" width="${W}" height="${H-HZ}" fill="${ground}"/>
+    <path d="M0 ${HZ} L18 88 L30 98 L46 78 L62 96 L74 86 L90 100 L90 ${HZ} Z" fill="${snow?'#c9d6e4':'#7f93a8'}" opacity=".9"/>
+    ${snow?`<path d="M42 82 L46 78 L50 83 Z M15 92 L18 88 L21 92 Z" fill="#fff"/>`:""}`;
+  let fg="";
+  const m=g.move;
+  if(m==="walkaway"){ const n=g.n||1;
+    fg=`<g>${anim("45,156;45,112","")}<g>${animS("1;0.32","")}${crowd(n,13,you,fr)}</g></g>`;}
+  else if(m==="walktoward"){ fg=`<g>${anim("45,110;45,158","")}<g>${animS("0.3;1.05","")}${crowd(1,13,you,fr)}</g></g>`;}
+  else if(m==="walkinstop"||m==="walkinsit"){ fg=`<g>${anim("-8,140;45,140;45,140"+(m==="walkinsit"?";45,146":""),m==="walkinsit"?"0;0.45;0.7;1":"0;0.55;1")}<g transform="scale(.75)">${person(you,true)}</g></g>`; if(m==="walkinsit") fg+=`<g transform="translate(58,128)"><rect width="7" height="8" rx="1.5" fill="#fff"/><path d="M2 -2 q1 -3 0 -6 M5 -2 q1 -3 0 -6" stroke="#fff" stroke-width=".8" fill="none"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path></g>`;}
+  else if(m==="sit"||m==="standsmall"||m==="breath"){ fg=`<g transform="translate(45,${m==='breath'?140:118}) scale(${m==='breath'?0.9:0.45})">${person(you,true)}</g>`;
+    if(m==="breath") fg+=`<g><circle cx="52" cy="114" r="2.5" fill="#fff" opacity=".8">${anim("0,0;6,-10","")}<animate attributeName="opacity" values=".9;0" dur="${DUR}" repeatCount="indefinite"/></circle></g>`;
+    if(m==="sit") fg+=`<text x="45" y="150" text-anchor="middle" font-size="6" fill="${css('--ink')}" font-family="monospace">hold still 8s</text>`;}
+  else if(m==="join"){
+    fg=`<g>${anim("0,0;0,0;0,-22","0;0.6;1")}<g>${animS("1;1;0.6","0;0.6;1")}
+      <g transform="translate(26,140) scale(.7)">${person(fr)}</g><g transform="translate(38,140) scale(.7)">${person(you,true)}</g><g transform="translate(50,140) scale(.7)">${person(fr)}</g>
+      <g>${anim("40,0;0,0;0,0","0;0.45;1")}<g transform="translate(62,140) scale(.7)">${person('#7a4a8c')}</g><g transform="translate(74,140) scale(.7)">${person('#7a4a8c')}</g></g></g></g>
+      <text x="45" y="20" text-anchor="middle" font-size="7" font-weight="700" fill="${css('--ink')}">3/5 → 5/5</text>`;}
+  else if(m==="handcover"){
+    fg=`<g transform="translate(45,140) scale(.85)">${person(you,true)}</g>
+      <g>${anim("95,0;95,0;0,0;0,0;-95,0","0;0.35;0.5;0.62;1")}<rect width="${W}" height="${H}" fill="#3a2a22"/><text x="45" y="84" text-anchor="middle" font-size="7" fill="#fff">hand over lens</text></g>`;}
+  else if(m==="reaction"){
+    fg=`<g>${anim("45,148;45,140;45,148;45,141;45,148","0;0.2;0.4;0.6;1")}${person(you,true)}</g><text x="58" y="112" font-size="12" font-weight="800" fill="${you}">!<animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/></text>`;}
+  else if(m==="throw"){
+    fg=`<g transform="translate(45,128) scale(.5)">${crowd(5,13,you,fr)}</g>
+      ${[0,1,2].map(i=>`<circle cx="${32+i*13}" cy="118" r="2" fill="#fff" stroke="#aab" stroke-width=".4"><animateTransform attributeName="transform" type="translate" values="0,0;${(45-(32+i*13))*0.8},${-10+i*4}" dur="${DUR}" begin="${i*0.25}s" repeatCount="indefinite"/><animate attributeName="r" values="2;18" dur="${DUR}" begin="${i*0.25}s" repeatCount="indefinite"/></circle>`).join("")}
+      <rect width="${W}" height="${H}" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.75;0.85;1" dur="${DUR}" repeatCount="indefinite"/></rect>`;}
+  else if(m==="walkacross"){ fg=`<g>${anim("-6,112;96,112","")}<g transform="scale(.42)">${person(you,true)}</g></g>
+      ${[20,40,62].map(x=>`<rect x="${x}" y="96" width="1.6" height="13" fill="#5b4b3c"/>`).join("")}`;}
+  else if(m==="pan"){ bg=`<rect width="${W}" height="${HZ}" fill="${css('--sky')}"/><rect y="${HZ}" width="${W}" height="${H-HZ}" fill="${ground}"/>
+      <g>${anim("0,0;-60,0","")}<path d="M0 ${HZ} L18 86 L34 98 L52 74 L70 95 L88 80 L108 96 L126 76 L150 ${HZ} Z" fill="#9fb0c3"/><rect x="60" y="86" width="12" height="21" fill="#e9e3d6"/><path d="M58 86 L66 80 L74 86 Z" fill="#b4532a"/></g>`;}
+  else if(m==="povwalk"){
+    bg=`<rect width="${W}" height="${HZ-20}" fill="${css('--sky')}"/><rect y="${HZ-20}" width="${W}" height="${H}" fill="#cbbf9f"/>`;
+    fg=[0,1,2].map(i=>`<g><animateTransform attributeName="transform" type="translate" values="45,88;45,88" dur="${DUR}" repeatCount="indefinite"/>
+      ${[-1,1].map(sd=>`<g><animateTransform attributeName="transform" type="translate" values="${sd*4},0;${sd*52},70" dur="${DUR}" begin="${i*1.33}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="0.2;1.6" dur="${DUR}" begin="${i*1.33}s" repeatCount="indefinite"/><path d="M-5 0 L5 0 L3 -3 L0 -9 L-3 -3 Z" fill="#f2efe6" stroke="#b9ad92" stroke-width=".5"/><rect x="-0.4" y="-12" width=".8" height="4" fill="${css('--mustard')}"/></g></g>`).join("")}</g>`).join("")
+      + `<text x="45" y="150" text-anchor="middle" font-size="6" fill="#4a3f2b" font-family="monospace">walk slow · Action mode</text>`;}
+  else if(m==="timelapse"){
+    bg=`<rect width="${W}" height="${H}" fill="${css('--sky')}"/><path d="M0 92 L25 70 L45 84 L70 64 L90 80 L90 92 Z" fill="#8fa48a"/><rect y="92" width="${W}" height="${H}" fill="#8aa06e"/><path d="M38 92 L52 92 L80 ${H} L10 ${H} Z" fill="#545a60"/>`;
+    fg=`<line x1="45" y1="92" x2="45" y2="${H}" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 6"><animate attributeName="stroke-dashoffset" values="0;-22" dur=".5s" repeatCount="indefinite"/></line>
+      <g opacity=".9">${anim("100,0;-40,0","")}<ellipse cx="10" cy="24" rx="12" ry="5" fill="#fff"/><ellipse cx="40" cy="40" rx="9" ry="4" fill="#fff"/></g>
+      <rect x="0" y="${H-26}" width="${W}" height="26" fill="#2c2f36"/><rect x="0" y="${H-28}" width="${W}" height="3" fill="#1c1e22"/><text x="45" y="${H-10}" text-anchor="middle" font-size="6" fill="#ddd" font-family="monospace">dashboard · time-lapse</text>`;}
+  else if(m==="gate"){
+    bg=`<rect width="${W}" height="${H}" fill="${css('--sky')}"/><rect y="100" width="${W}" height="${H}" fill="#7c9466"/><path d="M38 100 L52 100 L84 ${H} L6 ${H} Z" fill="#545a60"/>`;
+    fg=`<g>${anim("45,100;45,100","")}<g>${animS("0.25;2.2","")}<path d="M-18 0 L-18 -26 Q0 -40 18 -26 L18 0 L13 0 L13 -24 Q0 -34 -13 -24 L-13 0 Z" fill="#c4452c"/><rect x="-11" y="-31" width="22" height="4" fill="${css('--mustard')}"/></g></g>`;}
+  else if(m==="window"){
+    bg=`<rect width="${W}" height="${H}" fill="#d9dde3"/>`;
+    fg=`<clipPath id="CP"><rect x="17" y="28" width="56" height="90" rx="26"/></clipPath>
+      <g clip-path="url(#CP)"><rect x="0" y="0" width="${W}" height="${H}" fill="#9cc4ea"/><rect y="88" width="${W}" height="60" fill="#e9eef3"/>
+      <g>${anim("0,0;-50,0","")}<ellipse cx="30" cy="92" rx="16" ry="5" fill="#fff"/><ellipse cx="72" cy="98" rx="14" ry="4" fill="#fff"/><ellipse cx="110" cy="90" rx="16" ry="5" fill="#fff"/></g>
+      <path d="M17 104 L60 92 L66 96 L17 112 Z" fill="#c9cfd8"/></g>
+      <rect x="17" y="28" width="56" height="90" rx="26" fill="none" stroke="#9aa3ae" stroke-width="3"/>`;}
+  else if(m==="fire"){
+    bg=`<rect width="${W}" height="${H}" fill="#151b2a"/><rect y="${HZ}" width="${W}" height="${H}" fill="#24211c"/>`;
+    fg=`<g transform="translate(22,132) scale(.7)">${person(fr)}</g><g transform="translate(68,132) scale(.7)">${person(fr)}</g><g transform="translate(45,122) scale(.55)">${person(you,true)}</g>
+      <g transform="translate(45,150)"><path d="M-9 0 Q-6 -16 0 -22 Q6 -16 9 0 Z" fill="#f08a2b"><animateTransform attributeName="transform" type="scale" values="1,1;1,1.15;1,0.92;1,1" dur=".9s" repeatCount="indefinite"/></path><path d="M-4 0 Q-2 -9 0 -12 Q2 -9 4 0 Z" fill="#ffd36a"/></g>`;}
+  else if(m==="wheel"){
+    bg=`<rect width="${W}" height="${H}" fill="#efe6d4"/>`;
+    fg=`<rect x="20" y="40" width="50" height="86" rx="4" fill="${css('--mustard')}"/><clipPath id="CW"><rect x="20" y="40" width="50" height="86" rx="4"/></clipPath>
+      <g clip-path="url(#CW)"><g>${anim("0,0;-20,0","",'dur="1s"').replace(`dur="${DUR}"`,"")}${Array.from({length:7},(_,i)=>`<rect x="${20+i*10}" y="40" width="3" height="86" fill="#9e6c14"/>`).join("")}</g></g>
+      <ellipse cx="45" cy="40" rx="25" ry="5" fill="#7a2f22"/><path d="M30 140 q6 -10 14 -4 l10 0" stroke="#c9906b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <text x="45" y="154" text-anchor="middle" font-size="6" fill="#5a4630" font-family="monospace">1080p 120 slow-mo</text>`;}
+  else if(m==="food"){
+    bg=`<rect width="${W}" height="${H}" fill="#6b4f3a"/>`;
+    fg=`<circle cx="45" cy="92" r="30" fill="#f4efe6"/><circle cx="45" cy="92" r="23" fill="#d9a441"/><circle cx="38" cy="88" r="4" fill="#f6f1e7"/><circle cx="50" cy="96" r="4" fill="#f6f1e7"/><circle cx="52" cy="84" r="3.5" fill="#f6f1e7"/>
+      ${[0,1,2].map(i=>`<path d="M${36+i*9} 70 q3 -6 0 -12 q-3 -6 0 -12" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"><animateTransform attributeName="transform" type="translate" values="0,0;0,-14" dur="2.4s" begin="${i*0.6}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="${i*0.6}s" repeatCount="indefinite"/></path>`).join("")}
+      <text x="45" y="148" text-anchor="middle" font-size="6" fill="#f3e6d2" font-family="monospace">top-down · then sip reaction</text>`;}
+  else if(m==="layers"){
+    fg=`<g transform="translate(45,146) scale(1.05)"><circle cy="-23" r="4.2" fill="#2b2118"/><rect x="-4.6" y="-19" width="9.2" height="13" rx="3.5"><animate attributeName="fill" values="#22305a;#d4692b;#b33b2e;#efe6d2" dur="${DUR}" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="-4" y="-7" width="3.4" height="8" rx="1.5" fill="#2a3242"/><rect x="0.6" y="-7" width="3.4" height="8" rx="1.5" fill="#2a3242"/></g>
+      <text x="45" y="22" text-anchor="middle" font-size="6.5" font-family="monospace" fill="${css('--ink')}">-10°C → 25°C<animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/></text>`;}
+  else { fg=`<g transform="translate(45,130) scale(.7)">${person(you,true)}</g>`; }
+
+  const safe = `<rect x="7" y="27" width="64" height="27" rx="3" fill="none" stroke="${css('--ink')}" stroke-opacity=".5" stroke-dasharray="2 2"/><text x="10" y="34" font-size="5" fill="${css('--ink')}" opacity=".7" font-family="monospace">TEXT HERE</text>
+    <rect x="74" y="64" width="12" height="70" rx="3" fill="#000" opacity=".1"/><rect y="132" width="${W}" height="28" fill="#000" opacity=".1"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Animated preview of the 9:16 frame"><clipPath id="PH"><rect width="${W}" height="${H}" rx="9"/></clipPath>
+    <g clip-path="url(#PH)">${bg}${fg}${safe}</g>
+    <rect x=".8" y=".8" width="${W-1.6}" height="${H-1.6}" rx="9" fill="none" stroke="${css('--ink')}" stroke-width="1.6"/>
+    <rect x="60" y="5" width="24" height="9" rx="4.5" fill="#000" opacity=".55"/><text x="72" y="11.6" font-size="6" fill="#fff" text-anchor="middle" font-family="monospace">${lensLabel}</text></svg>`;
+}
+
+/* ---------- top-down set map (where the camera goes) ---------- */
+function topdown(g){
+  const W=120,H=160; const fov={"0.5x":55,"1x":34,"3x":12}[g.lens]||34;
+  let cam=[60,146], dir=-90, subj="", extra="";
+  const you=css('--rust'), fr=css('--navy');
+  const dot=(c)=>`<circle r="4" fill="${c}" stroke="#fff" stroke-width="1.2"/>`;
+  const grp=(n)=>{let s="";for(let i=0;i<n;i++){const x=(i-(n-1)/2)*9;s+=`<g transform="translate(${x},0)">${dot(i===Math.floor(n/2)?you:fr)}</g>`;}return s;};
+  const m=g.move, n=g.n||1;
+  if(g.cam==="side"){cam=[14,90];dir=0;}
+  if(m==="walkaway"){ subj=`<g>${anim("60,124;60,40","")}${grp(n)}</g>`; extra=arrow(60,118,60,46); }
+  else if(m==="walktoward"){ subj=`<g>${anim("60,34;60,112","")}${grp(1)}</g>`; extra=arrow(60,40,60,106); }
+  else if(m==="walkinstop"||m==="walkinsit"){ subj=`<g>${anim("16,70;60,70;60,70","0;0.55;1")}${grp(1)}</g>`; extra=arrow(18,70,52,70); }
+  else if(m==="walkacross"){ subj=`<g>${anim("92,22;92,140","")}${grp(1)}</g>`; extra=arrow(92,30,92,132); }
+  else if(m==="join"){ subj=`<g transform="translate(54,78)">${grp(3)}</g><g>${anim("110,78;78,78;78,78","0;0.45;1")}<g transform="translate(0,0)">${dot('#7a4a8c')}</g><g transform="translate(9,0)">${dot('#7a4a8c')}</g></g>`; extra=arrow(108,90,82,90); }
+  else if(m==="throw"){ subj=`<g transform="translate(60,74)">${grp(5)}</g>`+[0,1,2].map(i=>`<circle r="2.2" fill="#fff" stroke="#9aa" stroke-width=".6"><animateMotion path="M${48+i*12} 74 L60 140" dur="${DUR}" begin="${i*0.25}s" repeatCount="indefinite"/></circle>`).join(""); }
+  else if(m==="povwalk"){ subj=[40,70,100].map(y=>`<path d="M30 ${y} l4 -7 l4 7 Z M82 ${y} l4 -7 l4 7 Z" fill="#e8e1cf" stroke="#a99b7c" stroke-width=".6"/>`).join(""); extra=`<g>${anim("0,0;0,-80","")}<g transform="translate(60,146)">${camIcon(-90)}</g></g>`; cam=null; }
+  else if(m==="timelapse"||m==="gate"){ subj=`<rect x="44" y="60" width="32" height="70" rx="8" fill="#56607a"/><rect x="47" y="66" width="26" height="12" rx="3" fill="#a9c4de"/>`+(m==="gate"?`<g>${anim("0,0;0,70","")}<rect x="30" y="0" width="60" height="5" fill="#c4452c"/></g>`:`<g>${anim("0,0;0,40","")}<line x1="60" y1="0" x2="60" y2="40" stroke="#fff" stroke-dasharray="4 5" stroke-width="1.4"/></g>`); cam=[60,72]; dir=-90; }
+  else if(m==="window"){ subj=`<rect x="16" y="40" width="20" height="80" rx="6" fill="#a9c4de"/><rect x="36" y="30" width="70" height="100" rx="6" fill="#d7dce3"/><text x="72" y="84" font-size="7" text-anchor="middle" fill="#55606f">your seat</text>`; cam=[42,80]; dir=180; }
+  else if(m==="fire"){ subj=`<circle cx="60" cy="80" r="7" fill="#f08a2b"><animate attributeName="r" values="6;8;6" dur=".9s" repeatCount="indefinite"/></circle><g transform="translate(60,58)">${grp(3)}</g>`; cam=[60,128]; }
+  else if(m==="wheel"){ subj=`<rect x="44" y="50" width="32" height="14" rx="7" fill="${css('--mustard')}"/>`; cam=[60,92]; }
+  else if(m==="food"){ subj=`<circle cx="60" cy="80" r="16" fill="#f4efe6"/><circle cx="60" cy="80" r="11" fill="#d9a441"/>`; cam=[60,80]; extra=`<text x="60" y="112" font-size="7" text-anchor="middle" fill="${css('--muted')}">phone above, facing down</text>`; }
+  else if(m==="pan"){ subj=`<path d="M10 30 L40 14 L70 26 L100 10 L112 24" stroke="#7f93a8" stroke-width="3" fill="none"/>`; extra=`<path d="M38 112 A26 26 0 0 1 82 112" fill="none" stroke="${css('--rust')}" stroke-width="1.6" marker-end="url(#AR)"/>`; }
+  else { const y = (m==="sit"||m==="standsmall")?50:(m==="breath"||m==="reaction")?110:70; subj=`<g transform="translate(60,${y})">${grp(1)}</g>`; if(m==="handcover") extra=`<g>${anim("40,0;0,0;0,0;40,0","0;0.45;0.6;1")}<rect x="54" y="128" width="12" height="9" rx="3" fill="#8a5a3c"/></g>`; }
+  const cone = cam ? `<g transform="translate(${cam[0]},${cam[1]}) rotate(${dir})"><path d="M0 0 L${130*Math.cos(fov*Math.PI/180)} ${-130*Math.sin(fov*Math.PI/180)} L${130*Math.cos(fov*Math.PI/180)} ${130*Math.sin(fov*Math.PI/180)} Z" fill="${css('--mustard')}" opacity=".22"/></g><g transform="translate(${cam[0]},${cam[1]})">${camIcon(dir)}</g>` : "";
+  const hmap={low:"LOW · knee", eye:"EYE · chest", high:"HIGH · overhead"};
+  const rmap={mini:"mini tripod", tall:"5.7 ft tripod", hand:"handheld", friend:"a friend films"};
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Top-down map of camera and subject">
+    <defs><marker id="AR" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="${css('--rust')}"/></marker></defs>
+    <rect width="${W}" height="${H}" rx="8" fill="${css('--paper')}"/>
+    <g stroke="${css('--line')}" stroke-width=".6">${[20,40,60,80,100].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`).join("")}${[30,60,90,120].map(y=>`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`).join("")}</g>
+    ${cone}${subj}${extra}
+    <rect x="4" y="4" width="64" height="12" rx="6" fill="${css('--navy')}"/><text x="36" y="12.4" font-size="6.4" fill="${css('--paper')}" text-anchor="middle" font-family="monospace">${hmap[g.h]||""}</text>
+    <rect x="${W-52}" y="${H-16}" width="48" height="12" rx="6" fill="${css('--chip')}"/><text x="${W-28}" y="${H-7.6}" font-size="6" fill="${css('--ink')}" text-anchor="middle" font-family="monospace">${rmap[g.rig]||""}</text>
+    <text x="6" y="${H-7}" font-size="6" fill="${css('--muted')}" font-family="monospace">${g.lens} lens</text></svg>`;
+}
+function camIcon(dir){ return `<g transform="rotate(${dir+90})"><rect x="-6" y="-4" width="12" height="9" rx="2" fill="${css('--ink')}"/><circle cy=".5" r="2.4" fill="${css('--mustard')}"/></g>`; }
+function arrow(x1,y1,x2,y2){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${css('--rust')}" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#AR)"/>`; }
+
+/* ---------- words for the legend ---------- */
+const CAMTXT={behind:"behind you",front:"in front of you",side:"to the side",pov:"your eyes (POV)",dash:"on the dashboard",window:"against the plane window",top:"above, facing down",close:"close to the object",fire:"low, across the fire"};
+const MOVETXT={walkaway:"walk away from the camera, slow and steady",walktoward:"walk toward the camera",walkinstop:"walk into frame, stop, look at the view",walkinsit:"walk in with chai, sit, sip",sit:"sit still for 8 seconds",standsmall:"stand small in the frame",breath:"breathe out so the cold air shows",join:"3 stand, 2 walk in, then all 5 walk away",handcover:"cover the lens with your hand (the cut point)",reaction:"step out and react for real",throw:"everyone throws snow at the lens on 3",walkacross:"walk across the frame along the shore",pan:"slow pan, no people",povwalk:"walk slowly down the middle row",timelapse:"leave it running on the dash",gate:"film as the car passes under the gate",window:"lens flat on the glass",fire:"faces lit by the fire",wheel:"spin the prayer wheel, film close",food:"film the food top-down, then reactions",layers:"take one layer off at each stop"};
+
+/* ---------- render ---------- */
+const S=DATA.shots, R=DATA.reels, byId=Object.fromEntries(R.map(r=>[r.id,r]));
+document.getElementById("stats").innerHTML = `<span><b>${S.length}</b> shots</span><span><b>${R.length}</b> reels</span><span><b>${DATA.nrefs}</b> reels researched</span><span>3 boys → 5 from Guwahati</span><span>iPhone · mini + 5.7 ft tripod</span>`;
+
+function refTile(rf){
+  const link=`https://www.instagram.com/reel/${rf.code}/`;
+  const vid = rf.local ? `<video controls playsinline preload="metadata" poster="refs/${rf.code}.jpg" src="refs/${rf.code}.mp4"></video>` : `<a href="${link}" target="_blank" rel="noopener">Open on Instagram</a>`;
+  return `<div class="ref"><div class="vid">${vid}</div><div class="meta"><b>${fmt(rf.likes)} likes</b><span>@${esc(rf.user)}</span><a href="${link}" target="_blank" rel="noopener">Open on Instagram ↗</a></div></div>`;
+}
+
+let days=[], html="", cur=null, idx=0;
+S.forEach((s,i)=>{
+  if(s.day!==cur){ cur=s.day; days.push(s.day); html+=`<h2 class="dayh" id="day${days.length-1}">${esc(s.day)}</h2>`; idx=0; }
+  idx++;
+  const snow=/Sela|PT Tso|Y-Junction|Madhuri|Bum La/.test(s.spot);
+  const firstRef = (byId[s.reels[0]]||{refs:[]}).refs.find(r=>r.local);
+  const done = store.get("done-"+i)==="1";
+  html+=`<article class="card shot${done?" is-done":""}" id="shot${i}">
+    <div class="sh"><span class="num">${idx}</span><span class="spot">${esc(s.spot)}</span><span class="time">${esc(s.time)}</span></div>
+    <div class="for">${s.reels.map(id=>`<a href="#reel-${id}" data-reel="${id}">${id} · ${esc((byId[id]||{}).name||"")}</a>`).join("")}</div>
+    <p class="what">${esc(s.shot)}</p>
+    <div class="guide"><figure data-anim>${phone(s.g,snow,s.g.lens)}<figcaption>Your screen</figcaption></figure><figure data-anim>${topdown(s.g)}<figcaption>Camera setup</figcaption></figure></div>
+    <div class="legend"><div><i>Camera</i><span>${CAMTXT[s.g.cam]||""}, ${s.g.h} height · ${esc(s.angle)}</span></div><div><i>Action</i><span>${MOVETXT[s.g.move]||""}</span></div></div>
+    <div class="specs"><span>${esc(s.lens)}</span><span>${esc(s.mode)}</span><span>${esc(s.ratio)}</span><span>${esc(s.rig)}</span></div>
+    <p class="do"><b>Do this:</b> ${esc(s.demo)}</p>
+    <p class="alt"><b>Also shoot:</b> ${esc(s.alts)}</p>
+    ${firstRef?`<details><summary>Watch the reference reel</summary><div class="inline-ref">${refTile(firstRef)}</div></details>`:""}
+    <label class="done"><input type="checkbox" id="done${i}" data-i="${i}" ${done?"checked":""}> Shot it</label>
+  </article>`;
+});
+document.getElementById("shotlist").innerHTML=html;
+document.getElementById("daychips").innerHTML=days.map((d,i)=>`<a href="#day${i}" data-day="${i}">${esc(d.split(" · ")[0])} · ${esc(d.split(" · ")[1].split(" ")[1]+" "+d.split(" · ")[1].split(" ")[2])}</a>`).join("");
+
+document.getElementById("reellist").innerHTML=R.map(r=>`<article class="card reel" id="reel-${r.id}">
+  <header><span class="rid">${r.id}</span><span class="tag">${esc(r.kind)}</span><span class="post">${esc(r.post)} · ${esc(r.length)}</span></header>
+  <h3>${esc(r.name)}</h3>
+  <p class="hook">Hook: “${esc(r.hook)}”<span class="score">${esc(r.score)}</span></p>
+  <div class="txt">${r.text.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <p><b>How it plays:</b> ${esc(r.structure)}</p>
+  <p><b>Audio:</b> ${esc(r.audio)}</p>
+  <div class="refs">${r.refs.map(refTile).join("")}</div>
+</article>`).join("");
+
+document.getElementById("lensdemo").innerHTML=["0.5x","1x","3x"].map(l=>`<figure data-anim>${phone({move:"walkaway",n:1,lens:l},true,l).replace('<g clip-path="url(#PH)">',`<g clip-path="url(#PH)"><g transform="translate(45,107) scale(${l==="0.5x"?0.8:l==="1x"?1.15:2.2}) translate(-45,-107)">`).replace('</g>\n    <rect x=".8"','</g></g>\n    <rect x=".8"')}${l==="0.5x"?"wide · scale":l==="1x"?"natural":"mountains huge"}</figure>`).join("");
+
+/* progress + done */
+function progress(){ const n=S.filter((_,i)=>store.get("done-"+i)==="1").length; document.getElementById("progress").innerHTML=`<b>${n}/${S.length}</b> shots done · tick "Shot it" as you go`; }
+document.getElementById("shotlist").addEventListener("change",e=>{ const t=e.target; if(t.dataset.i===undefined) return; store.set("done-"+t.dataset.i,t.checked?"1":"0"); t.closest(".card").classList.toggle("is-done",t.checked); progress(); });
+progress();
+
+/* tabs (hash routing) */
+const views={shots:"v-shots",reels:"v-reels",kit:"v-kit"};
+function show(v){ for(const k in views){ document.getElementById(views[k]).hidden=(k!==v); document.getElementById("tab-"+k).setAttribute("aria-selected",k===v); } document.getElementById("daychips").hidden=(v!=="shots"); }
+document.querySelector(".tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; location.hash=b.dataset.v; });
+function route(){ const h=location.hash.slice(1); if(h.startsWith("reel-")){ show("reels"); requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:"smooth"})); return; } if(h.startsWith("day")||h.startsWith("shot")){ show("shots"); requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({behavior:"smooth"})); return; } show(views[h]?h:"shots"); }
+addEventListener("hashchange",route); route();
+
+/* pause animations off-screen (battery) and for reduced motion */
+const svgs=[...document.querySelectorAll("[data-anim] svg")];
+if(reduce){ svgs.forEach(s=>{ try{s.pauseAnimations(); s.setCurrentTime(2);}catch(e){} }); }
+else if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(en=>{ try{ en.isIntersecting?en.target.unpauseAnimations():en.target.pauseAnimations(); }catch(e){} }),{rootMargin:"100px"}); svgs.forEach(s=>{ try{s.pauseAnimations();}catch(e){} io.observe(s); }); }
+
+/* only one reference video plays at a time */
+document.addEventListener("play",e=>{ document.querySelectorAll("video").forEach(v=>{ if(v!==e.target) v.pause(); }); },true);
+</script>
+
+</body>
+</html>
