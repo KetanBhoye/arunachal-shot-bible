@@ -122,7 +122,7 @@ for x in shots:
         x["main"] = next(i for i, y in enumerate(shots) if y.get("kind") == "saved" and y.get("code") == x["code"])
 
 data["outfits"] = {
-    D0: "Cream embroidered shirt, sleeves rolled · light blue jeans · white sneakers · navy hoodie for the flight",
+    D0: "Cream embroidered shirt, sleeves rolled · light blue jeans · white sneakers · olive bomber, open, for the flight",
     D1: "Plaid shacket open over a white tee · blue jeans · Quechua shoes · navy coat in the evening",
     D2: "Brown half-zip · navy coat open · black cargos · mustard beanie · Quechua",
     D3: "Thermals · maroon polo, collar out · slate fleece · navy coat open · cargos · beanie, gloves, buff, sunglasses",
@@ -130,7 +130,7 @@ data["outfits"] = {
     D5: "Thermal · black turtleneck · brown corduroy shacket open · navy coat · blue jeans. Stand against white walls or gold, not maroon",
     D6: "Thermals · burnt-orange fleece · navy coat open · cargos · beanie, gloves, buff: the hero-shot colours",
     D7: "Black tee · brown shacket open · navy track pants · Quechua",
-    D8: "White shirt, sleeves rolled · cream trousers · white sneakers · silver watch (grey jeans for the dusty safari)",
+    D8: "White shirt, sleeves rolled · cream trousers · white sneakers · silver watch · olive bomber at the airport (grey jeans for the dusty safari)",
 }
 new_json = json.dumps(data, ensure_ascii=False)
 s = s[:j] + new_json + s[end:]
