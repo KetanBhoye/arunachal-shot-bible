@@ -122,7 +122,7 @@ for x in shots:
         x["main"] = next(i for i, y in enumerate(shots) if y.get("kind") == "saved" and y.get("code") == x["code"])
 
 data["outfits"] = {
-    D0: "Cream embroidered shirt, sleeves rolled · light blue jeans · white sneakers · olive bomber, open, for the flight",
+    D0: "White crew-neck tee · black cargos · white sneakers · olive bomber open, collar up · black sunglasses (bomber off for the sunset)",
     D1: "Plaid shacket open over a white tee · blue jeans · Quechua shoes · navy coat in the evening",
     D2: "Brown half-zip · navy coat open · black cargos · mustard beanie · Quechua",
     D3: "Thermals · maroon polo, collar out · slate fleece · navy coat open · cargos · beanie, gloves, buff, sunglasses",
