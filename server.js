@@ -1,16 +1,9 @@
-// Static server for the Arunachal shot bible: basic auth, range requests (iPhone video), gzip for text, long cache for media.
+// Static server for the Arunachal shot bible (public, no login): range requests (iPhone video), gzip for text, long cache for media.
 const http = require("http"), fs = require("fs"), path = require("path"), zlib = require("zlib");
 const ROOT = path.join(__dirname, "public");
-const USER = process.env.SITE_USER || "trip";
-const PASS = process.env.SITE_PASS || "";
 const TYPES = { ".html":"text/html; charset=utf-8", ".mp4":"video/mp4", ".jpg":"image/jpeg", ".png":"image/png", ".css":"text/css", ".js":"text/javascript; charset=utf-8", ".json":"application/json", ".webmanifest":"application/manifest+json" };
-const expected = "Basic " + Buffer.from(USER + ":" + PASS).toString("base64");
 
 http.createServer((req, res) => {
-  if (PASS && req.headers.authorization !== expected) {
-    res.writeHead(401, { "WWW-Authenticate": 'Basic realm="Arunachal Shot Bible"' });
-    return res.end("Login needed");
-  }
   let p = decodeURIComponent(req.url.split("?")[0]);
   if (p === "/" ) p = "/index.html";
   const file = path.normalize(path.join(ROOT, p));
